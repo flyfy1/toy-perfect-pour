@@ -1,0 +1,66 @@
+# Perfect Pour
+
+> A green bottle, an empty tumbler and a folding table at a night market. Hold to pour and slide sideways to tilt the glass: pour upright and you get a glass of foam, keep it tilted and the beer slides down the wall with no head at all. Tilt first and stand it up halfway for seven parts beer to three parts foam. One deadpan line judges every glass. The label says 0.0%. A tiny stress-relief toy, no sign-up.
+
+Perfect Pour (满上 (zh-CN), Bien Tirada (es), Faux Col (fr), とりあえず生 (ja)) is a free browser toy at https://pour.integ.life/ by Integ Life. It opens straight into play: no sign-up, no download, no ads, no tutorial. It works with a mouse or a touchscreen on phones, tablets and computers.
+
+## How to play
+
+1. Press and hold anywhere: the bottle tips and beer pours into the glass. Holding it upright sends the stream straight into the middle, where it whips up foam.
+2. While holding, slide your finger left or right to tilt the glass toward the bottle, up to about 40 degrees. The beer then runs down the inside wall and makes almost no foam. A tilted glass holds less, so stand it up as it fills.
+3. The trick is tilt first, then stand it up when the glass is about half full and finish upright: that gives about 70 : 30 beer to foam, the readout above the glass. Let go and the toy gives its verdict; tap Bottoms up to drink it and a clean glass slides in.
+
+## Facts
+
+- URL: https://pour.integ.life/
+- Price: free
+- Platforms: any modern web browser (desktop and mobile)
+- Languages: English, 简体中文 (Simplified Chinese), Español, Français and 日本語 (Japanese), picked from the browser language (default English)
+- Sound: synthesised live with the Web Audio API; vibration on Android
+- Made by: Integ Life (https://integ.life/), first published 2026-12-02
+
+## FAQ
+
+**What is the perfect ratio?**
+About seven parts beer to three parts foam (70 : 30). The readout above the glass shows beer : foam by volume; anything from 65 : 35 to 78 : 22 counts as golden.
+
+**Why is my glass all foam?**
+You poured into an upright glass from a height. The stream plunges in and beats the beer into foam. Tilt the glass so it runs down the wall, then stand it up for the last part.
+
+**Too much foam. What now?**
+Wait. The head settles and turns back into beer, then top it up. It is still the same glass.
+
+**Is there alcohol?**
+The label says 0.0%. It is a toy.
+
+**Is Perfect Pour free?**
+Yes. It is free, with no sign-up, no download and no ads. It runs in any modern browser on phones, tablets and computers.
+
+**Does it have sound and vibration?**
+Yes. The glug of the bottle, the splash and hiss of the stream, the rising pitch of a glass filling, the fizz, the cap and the clink are synthesised live with the Web Audio API; there are no audio files. On Android phones each glug is also a light tick of vibration; iPhone browsers do not support web vibration.
+
+**Which languages does it support?**
+English, 简体中文 (Simplified Chinese), Español, Français and 日本語 (Japanese). The language is picked automatically from your browser settings; any other language falls back to English.
+
+**Who made it?**
+Integ Life (integ.life). Perfect Pour is one of fourteen small stress-relief toys, together with Charge Burst, Void Harvest, Glass Smash, Chain Pop, Knock on Wood, Lap Cat, Squishy Bun, Scratch That, Peel Off, Give It a Twirl, Tablecloth Trick, Smooth as Silk, Crispy Squish. More games are at games.integ.life.
+
+**Is any personal data collected?**
+No account and no personal data. At most, anonymous usage statistics (page views and play counts) are collected.
+
+## Related
+
+- [Charge Burst](https://charge.integ.life/): Hold to annoy a pufferfish until it puffs up and blows its spines off.
+- [Void Harvest](https://void.integ.life/): Your cursor is a black hole: swallow the socks, receipts, client emails and Monday. Sometimes it gives one sock back.
+- [Glass Smash](https://smash.integ.life/): Smash a pane of glass with the word you hate written on it.
+- [Chain Pop](https://pop.integ.life/): A sheet of parcel bubble wrap that never runs out. One bubble refuses to pop.
+- [Knock on Wood](https://knock.integ.life/): Tap a wooden fish. Merit +1.
+- [Lap Cat](https://purr.integ.life/): Pet a soft, purring cat on your screen. Mind the belly.
+- [Squishy Bun](https://squish.integ.life/): Squeeze a soft mochi bun. It slowly forgives you.
+- [Scratch That](https://scratch.integ.life/): Scratch the silver off a card. Win a nap.
+- [Peel Off](https://peel.integ.life/): Peel the film off a brand-new phone. Then try to put the film down.
+- [Give It a Twirl](https://twirl.integ.life/): A new skirt on a dress form. Swipe to spin it and watch the hem fly out flat.
+- [Tablecloth Trick](https://yoink.integ.life/): Whip a silk tablecloth out from under Mum's bowls. Fast, or everything goes with it.
+- [Smooth as Silk](https://silk.integ.life/): A silk curtain at an open window. Drag it, let go, watch it fall back.
+- [Crispy Squish](https://crunch.integ.life/): Crack the fried crust off a squishy. Three minutes in the fryer, three seconds in your hand.
+- [Integ Games](https://games.integ.life/): more browser games
