@@ -34,7 +34,9 @@ export function draw(ctx: CanvasRenderingContext2D, W: World, art: Art, dpr: num
   // table: the amber light the beer throws, the glass's shadow, the puddle
   const g = W.g
   const base = toWorld(L, th, 0, 0)
+  const lifted = Math.min(1, W.lift / (2 * U))
   ctx.save()
+  ctx.globalAlpha = 1 - 0.6 * lifted
   ctx.translate(base.x, L.yT + 0.9 * U)
   ctx.scale(1, 0.16)
   const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, 6 * U)
@@ -43,6 +45,21 @@ export function draw(ctx: CanvasRenderingContext2D, W: World, art: Art, dpr: num
   ctx.fillStyle = sh
   ctx.fillRect(-7 * U, -7 * U, 14 * U, 14 * U)
   ctx.restore()
+  if (W.th > 1 && !W.lift) {
+    // contact: the low base edge sits on the table
+    const k = Math.min(1, W.th / 10)
+    const cx = L.px - 0.3 * U * Math.sin(th)
+    const cg = ctx.createRadialGradient(cx, L.yT + 0.15 * U, 0, cx, L.yT + 0.15 * U, 1.6 * U)
+    cg.addColorStop(0, `rgba(0,0,0,${0.7 * k})`)
+    cg.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.save()
+    ctx.translate(cx, L.yT + 0.15 * U)
+    ctx.scale(1.6, 0.35)
+    ctx.translate(-cx, -(L.yT + 0.15 * U))
+    ctx.fillStyle = cg
+    ctx.fillRect(cx - 2 * U, L.yT - 2 * U, 4 * U, 4 * U)
+    ctx.restore()
+  }
   if (g.VL > 1) {
     ctx.save()
     ctx.globalCompositeOperation = 'lighter'
@@ -263,6 +280,7 @@ export function draw(ctx: CanvasRenderingContext2D, W: World, art: Art, dpr: num
   if (W.spill.length) drawStream(ctx, W, W.spill, false)
 
   drawBottle(ctx, W, art)
+  if (W.cap.on) drawCap(ctx, W)
 
   if (o.readout && o.readout.alpha > 0) {
     const r = o.readout
@@ -475,10 +493,10 @@ function drawGlassFront(ctx: CanvasRenderingContext2D, W: World, hasBeer: boolea
   ctx.beginPath()
   ctx.moveTo(-OUT * U, -FLOOR * U)
   ctx.lineTo(OUT * U, -FLOOR * U)
-  ctx.lineTo(OUT * U, -0.25 * U)
-  ctx.quadraticCurveTo(OUT * U, 0, (OUT - 0.4) * U, 0)
-  ctx.lineTo(-(OUT - 0.4) * U, 0)
-  ctx.quadraticCurveTo(-OUT * U, 0, -OUT * U, -0.25 * U)
+  ctx.lineTo(OUT * U, -0.3 * U)
+  ctx.arcTo(OUT * U, 0, (OUT - 0.3) * U, 0, 0.3 * U)
+  ctx.lineTo(-(OUT - 0.3) * U, 0)
+  ctx.arcTo(-OUT * U, 0, -OUT * U, -0.3 * U, 0.3 * U)
   ctx.closePath()
   const bg = ctx.createLinearGradient(0, -FLOOR * U, 0, 0)
   bg.addColorStop(0, 'rgba(255,255,255,0.10)')
@@ -566,6 +584,20 @@ function drawGlassFront(ctx: CanvasRenderingContext2D, W: World, hasBeer: boolea
     ctx.beginPath()
     ctx.ellipse(r.x * U, -r.y * U, r.r * U, r.r * U * 1.3, 0, 0, Math.PI * 2)
     ctx.fill()
+  }
+  // foam rings left by each gulp: ragged lace on the inside
+  if (W.rings.length) {
+    const rr = mul(W.seed * 5 + 1)
+    for (const y of W.rings) {
+      for (let i = 0; i < 30; i++) {
+        const x0 = -IN + 0.15 + (i / 30) * (2 * IN - 0.3) + (rr() - 0.5) * 0.15
+        if (rr() < 0.2) continue
+        ctx.fillStyle = `rgba(255,248,231,${0.3 + rr() * 0.3})`
+        ctx.beginPath()
+        ctx.ellipse(x0 * U, -(y + (rr() - 0.5) * 0.35) * U, (0.14 + rr() * 0.2) * U, (0.05 + rr() * 0.12) * U, (rr() - 0.5) * 0.6, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
   }
   // one long specular streak on the left, a thin one on the right inside
   const sg = ctx.createLinearGradient(0, -0.08 * RIM * U, 0, -0.8 * RIM * U)
@@ -806,5 +838,54 @@ function drawBottle(ctx: CanvasRenderingContext2D, W: World, art: Art) {
     ctx.ellipse(0.02 * U, 0, 0.12 * U, 0.5 * U, 0, 0, Math.PI * 2)
     ctx.fill()
   }
+  ctx.restore()
+}
+
+/** The crown cap: lying on the table, or spinning through the air. Its teeth turn as it spins. */
+function drawCap(ctx: CanvasRenderingContext2D, W: World) {
+  const U = W.base.U
+  const c = W.cap
+  ctx.save()
+  ctx.translate(c.x, c.y)
+  if (c.landed) {
+    ctx.fillStyle = 'rgba(0,0,0,0.4)'
+    ctx.beginPath()
+    ctx.ellipse(0.1 * U, 0.2 * U, 0.85 * U, 0.3 * U, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.scale(1, 0.42)
+  } else ctx.rotate(c.rot * 0.3)
+  // teeth
+  ctx.fillStyle = '#9A7A2E'
+  ctx.beginPath()
+  for (let i = 0; i < 21; i++) {
+    const a = c.rot + (i / 21) * Math.PI * 2
+    const r = i % 1 === 0 ? 0.78 * U : 0.7 * U
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r)
+    const a2 = a + Math.PI / 21
+    ctx.lineTo(Math.cos(a2) * 0.68 * U, Math.sin(a2) * 0.68 * U)
+  }
+  ctx.closePath()
+  ctx.fill()
+  const g = ctx.createRadialGradient(-0.2 * U, -0.25 * U, 0.05 * U, 0, 0, 0.66 * U)
+  g.addColorStop(0, '#F4D77A')
+  g.addColorStop(0.6, '#C9A23E')
+  g.addColorStop(1, '#8A6A22')
+  ctx.fillStyle = g
+  ctx.beginPath()
+  ctx.arc(0, 0, 0.64 * U, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = '#C8281E'
+  ctx.lineWidth = 0.1 * U
+  ctx.beginPath()
+  ctx.arc(0, 0, 0.42 * U, 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.save()
+  ctx.rotate(c.rot)
+  ctx.scale(0.18 * U, 0.18 * U)
+  fish(ctx)
+  ctx.strokeStyle = '#C8281E'
+  ctx.lineWidth = 0.35
+  ctx.stroke()
+  ctx.restore()
   ctx.restore()
 }

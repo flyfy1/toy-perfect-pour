@@ -4,8 +4,8 @@
 
 const en = {
   name_pour: "Perfect Pour",
-  desc_pour: "A bottle, a glass and a night-market table. Hold to pour and move the bottle to aim: into the middle from high up for a glass of foam, down the inside wall for none, and somewhere between for seven parts beer to three parts head. The toy gives its verdict in one line. The label says 0.0%.",
-  hint_pour: "Hold to pour · aim the stream",
+  desc_pour: "A bottle, a glass and a night-market table. Hold to pour and slide sideways to tilt the glass: upright, the beer plunges in and you get a glass of foam; tilted all the way, it runs down the inside wall with no foam at all; tilt first and stand it up at the right moment for seven parts beer to three parts head. The toy gives its verdict in one line. The label says 0.0%.",
+  hint_pour: "Hold to pour · slide to tilt the glass",
   share_pour: "Pour a beer. Argue with the foam:",
   share_pour_golden: "I poured a beer at seven to three. Glass {n}.",
   share_pour_stat: "I poured {n} beers and {k} were perfect. The table drank the rest.",
@@ -28,8 +28,8 @@ const en = {
 
 const zhCN: typeof en = {
   name_pour: "满上",
-  desc_pour: "一瓶酒，一只杯，一张大排档的折叠桌。按住倒酒，移动瓶子瞄准：从高处冲进杯子正中，倒出一杯沫；顺着杯壁流下去，一点沫都没有；找到中间那个位置，就是七分酒三分沫。倒完它用一句话点评你。瓶子上写着 0.0%。",
-  hint_pour: "按住倒酒 · 移动瓶子瞄准",
+  desc_pour: "一瓶酒，一只杯，一张大排档的折叠桌。按住倒酒，左右滑动把杯子歪过来：杯子立着直冲，倒出一杯沫；一直顺着杯壁流，一点沫都没有；先歪后正，找到中间那个位置，就是七分酒三分沫。倒完它用一句话点评你。瓶子上写着 0.0%。",
+  hint_pour: "按住倒酒 · 左右滑动歪杯子",
   share_pour: "倒一杯啤酒，跟泡沫较个劲：",
   share_pour_golden: "我倒出了一杯七三开。这是第 {n} 杯。",
   share_pour_stat: "我倒了 {n} 杯，完美的有 {k} 杯。剩下的桌子喝了。",
@@ -38,7 +38,7 @@ const zhCN: typeof en = {
   pour_drink: "干了",
   pour_count: "第 {n} 杯 · 完美 {k} 杯",
   pour_ratio: "酒 : 沫",
-  pour_golden: "七分酒，三分沫。可以给全桌倒了。",
+  pour_golden: "七分酒，三分沫。全桌归你倒。",
   pour_flat: "杯壁下流。一点沫都没有。",
   pour_foamy: "沫多了点。等它消一消，再续上。",
   pour_allfoam: "全是沫。你这是在打奶泡。",
@@ -52,8 +52,8 @@ const zhCN: typeof en = {
 
 const es: typeof en = {
   name_pour: "Bien Tirada",
-  desc_pour: "Una botella, un vaso y una mesa de terraza por la noche. Mantén para servir y mueve la botella para apuntar: al centro y desde arriba sale un vaso de espuma, por la pared de dentro no sale nada, y en algún punto intermedio salen siete partes de cerveza y tres de espuma. El juguete da su veredicto en una línea. La etiqueta dice 0,0 %.",
-  hint_pour: "Mantén para servir · apunta el chorro",
+  desc_pour: "Una botella, un vaso y una mesa de terraza por la noche. Mantén para servir y desliza de lado para inclinar el vaso: recto, la cerveza cae de golpe y sale un vaso de espuma; inclinado del todo, baja por la pared de dentro y no sale nada de espuma; inclínalo primero y enderézalo en el momento justo para siete partes de cerveza y tres de espuma. El juguete da su veredicto en una línea. La etiqueta dice 0,0 %.",
+  hint_pour: "Mantén para servir · desliza para inclinar el vaso",
   share_pour: "Sirve una cerveza. Discute con la espuma:",
   share_pour_golden: "He servido una cerveza a siete y tres. Vaso {n}.",
   share_pour_stat: "He servido {n} cervezas y {k} salieron perfectas. El resto se lo bebió la mesa.",
@@ -76,8 +76,8 @@ const es: typeof en = {
 
 const fr: typeof en = {
   name_pour: "Faux Col",
-  desc_pour: "Une bouteille, un verre et une table de marché de nuit. Maintenez pour verser et déplacez la bouteille pour viser : au milieu et de haut, un verre de mousse ; le long de la paroi, pas de mousse du tout ; quelque part entre les deux, sept parts de bière pour trois de mousse. Le jouet rend son verdict en une ligne. L'étiquette dit 0,0 %.",
-  hint_pour: "Maintiens pour verser · vise avec le jet",
+  desc_pour: "Une bouteille, un verre et une table de marché de nuit. Maintenez pour verser et glissez sur le côté pour incliner le verre : droit, la bière plonge et vous obtenez un verre de mousse ; incliné à fond, elle coule le long de la paroi sans mousse du tout ; inclinez d'abord et redressez au bon moment pour sept parts de bière et trois de mousse. Le jouet rend son verdict en une ligne. L'étiquette dit 0,0 %.",
+  hint_pour: "Maintiens pour verser · glisse pour incliner le verre",
   share_pour: "Servez une bière. Disputez-vous avec la mousse :",
   share_pour_golden: "J'ai servi une bière à sept pour trois. Verre {n}.",
   share_pour_stat: "J'ai servi {n} bières, dont {k} parfaites. La table a bu le reste.",
@@ -100,8 +100,8 @@ const fr: typeof en = {
 
 const ja: typeof en = {
   name_pour: "とりあえず生",
-  desc_pour: "瓶が一本、グラスがひとつ、夜の屋台のテーブル。長押しで注ぎ、瓶を動かしてねらう。真ん中に高いところから注げば泡だらけ、内側の壁づたいなら泡なし、そのあいだのどこかでビール 7、泡 3。注ぎ終わると一行でひとこと。ラベルには 0.0% とある。",
-  hint_pour: "長押しで注ぐ · ねらって動かす",
+  desc_pour: "瓶が一本、グラスがひとつ、夜の屋台のテーブル。長押しで注ぎ、横にすべらせてグラスを傾ける。まっすぐなら真ん中に落ちて泡だらけ、傾けきれば内側の壁づたいで泡なし、先に傾けてちょうどいいところで起こせばビール 7、泡 3。注ぎ終わると一行でひとこと。ラベルには 0.0% とある。",
+  hint_pour: "長押しで注ぐ · 横にすべらせて傾ける",
   share_pour: "ビールを注いで、泡と言い合おう：",
   share_pour_golden: "ビール 7、泡 3 で注げた。{n} 杯目。",
   share_pour_stat: "{n} 杯注いで、完璧は {k} 杯。残りはテーブルが飲みました。",

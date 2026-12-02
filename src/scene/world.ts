@@ -17,6 +17,11 @@ export const SPAN = 4.3 // level coordinate span of the control points, U
 
 export type World = {
   L: Lay
+  base: Lay // the layout before the slide and the drop
+  ox: number // the glass slides in and out, px
+  lift: number // the glass is lifted to drink, px
+  rings: number[] // foam rings left by gulps, local y
+  cap: { x: number; y: number; vx: number; vy: number; rot: number; vr: number; on: boolean; landed: boolean }
   rng: Rng
   seed: number
   g: Glass
@@ -53,6 +58,8 @@ export type World = {
   lumpBase: number[]
   scroll: number
   churn: number
+  reduced: boolean
+  capBounce: boolean
   film: number
   filmY: number
   cond: Cond[]
@@ -76,7 +83,8 @@ export function newWorld(w: number, h: number, seed: number): World {
   const lumpBase = []
   for (let i = 0; i < NL; i++) lumpBase.push(0.05 + rng() * 0.32)
   const W0: World = {
-    L, rng, seed,
+    L, base: L, ox: 0, lift: 0, rings: [], rng, seed,
+    cap: { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vr: 0, on: false, landed: false },
     g: newGlass(BOTTLE),
     t: 0, on: false, aim: 0, th: 0, thRate: 0, phi: 0, phiV: 0, a: 0,
     beerC: FLOOR, foamC: FLOOR, domeH: 0,
@@ -88,7 +96,7 @@ export function newWorld(w: number, h: number, seed: number): World {
     blobs: [], blobAcc: 0, blobNext: 0, blobSide: 1, track: [RIM, RIM], mound: [0, 0],
     puddle: { x: 0, r: 0, foam: 0 },
     lumps: new Array(NL).fill(0), lumpBase,
-    scroll: 0, churn: 0, film: 0, filmY: RIM,
+    scroll: 0, churn: 0, reduced: false, capBounce: false, film: 0, filmY: RIM,
     cond, runs: [], runNext: 2,
   }
   const idle = idlePose(W0)
@@ -98,7 +106,9 @@ export function newWorld(w: number, h: number, seed: number): World {
 }
 
 export function resize(W: World, w: number, h: number) {
-  W.L = layout(w, h)
+  W.base = layout(w, h)
+  place(W)
+  if (W.cap.landed) Object.assign(W.cap, capRest(W))
   const idle = idlePose(W)
   if (!W.on && W.g.flow === 0) (W.mouth = idle.m), (W.psi = idle.psi)
 }
@@ -106,8 +116,48 @@ export function resize(W: World, w: number, h: number) {
 const G = 1090 // gravity, U/s^2
 const EXIT = 13 // stream speed out of the mouth, U/s
 
+/** The glass's frame now: the slide, the lift, and the drop that keeps the low base edge on the table. */
+export function place(W: World) {
+  const B = W.base
+  const th = W.th * D
+  // the base's corners are rounded (0.3 U): when tipped, lower the glass so the corner still touches
+  const r = 0.3 * B.U
+  const drop = r * (Math.sin(Math.abs(th)) + Math.cos(th)) - r
+  W.L = { ...B, cx: B.cx + W.ox, px: B.px + W.ox, py: B.py + drop - W.lift }
+}
+
+/** Where the cap lies on the table. */
+export const capRest = (W: World) => ({ x: Math.max(1.6 * W.base.U, W.base.cx - 3 * W.base.U), y: W.base.yT + 2.6 * W.base.U })
+
+/** Fly the cap off the bottle mouth (a new bottle). */
+export function popCap(W: World) {
+  const r = W.rng
+  W.cap = { x: W.mouth.x, y: W.mouth.y, vx: -(6 + r() * 3) * W.base.U, vy: -(14 + r() * 4) * W.base.U, rot: 0, vr: 22, on: true, landed: false }
+}
+
+/** A clean glass: the bottle stays, the table is wiped. */
+export function newGlassIn(W: World) {
+  W.g = newGlass(W.g.bottle)
+  W.nodes = []
+  W.spill = []
+  W.bubs = []
+  W.crown = []
+  W.blobs = []
+  W.blobAcc = 0
+  W.track = [RIM, RIM]
+  W.mound = [0, 0]
+  W.puddle = { x: 0, r: 0, foam: 0 }
+  W.lumps.fill(0)
+  W.film = 0
+  W.rings = []
+  W.runs = []
+  for (const c of W.cond) c.cov = 0
+  W.beerC = W.foamC = FLOOR
+  W.domeH = 0
+}
+
 function idlePose(W: World) {
-  const { L } = W
+  const L = W.base
   // at rest it stands on the table, right of the glass
   return { m: { x: Math.min(L.w - 3.4 * L.U, L.cx + 12.3 * L.U), y: L.yT + 0.7 * L.U - 19.5 * L.U }, psi: 90 * D }
 }
@@ -121,7 +171,7 @@ function pourPose(W: World) {
   // the top of the rim in world terms is the lower lip when tilted
   const rimY = Math.min(mid.y, lip.y)
   const x = mid.x + (lip.x - mid.x) * k
-  const y = (k > 0.5 ? lip.y : rimY + (lip.y - rimY) * k) - 2 * W.L.U
+  const y = (k > 0.5 ? lip.y : rimY + (lip.y - rimY) * k) - (2 + 2 * k) * W.L.U
   const used = 1 - W.g.bottle / BOTTLE
   const elev = (34 + 40 * k + 14 * ((used * 3.3) % 1)) * D
   // the stream leaves along the axis and arcs; move the mouth so it lands where it should
@@ -153,7 +203,7 @@ export function lumpAt(W: World, s: number) {
 }
 
 export function tick(W: World, dt = STEP) {
-  const { L, rng } = W
+  const { rng } = W
   W.t += dt
   // tilt: 90 ms lag while held, stands up in 250 ms on release
   const target = W.on ? W.aim : 0
@@ -165,6 +215,9 @@ export function tick(W: World, dt = STEP) {
   W.phiV += (-om * om * W.phi - 2 * 0.4 * om * W.phiV) * dt + 0.35 * (rate - W.thRate)
   W.phi = clamp(W.phi + W.phiV * dt, -6, 6)
   W.thRate = rate
+  if (W.reduced) (W.phi = 0), (W.phiV = 0)
+  place(W)
+  const L = W.L
 
   const g = W.g
   step(g, W.on, W.th, dt)
@@ -336,6 +389,7 @@ export function tick(W: World, dt = STEP) {
     const under = height(th, c.x, c.y) < W.beerC - 0.2 && c.y > FLOOR - 0.6
     c.cov = under ? c.cov + dt : Math.max(0, c.cov - dt * 0.3)
   }
+  capTick(W, dt)
   W.runNext -= dt
   if (W.runNext <= 0) {
     W.runNext = 2 + rng() * 2
@@ -351,6 +405,30 @@ export function tick(W: World, dt = STEP) {
     r.v += 3 * dt
     r.y -= r.v * dt
     for (const c of W.cond) if (Math.abs(c.x - r.x) < r.r + c.r && c.y < r.y0 && c.y > r.y - r.r && c.cov > 0) c.cov = -3
+  }
+}
+
+function capTick(W: World, dt: number) {
+  const c = W.cap
+  if (!c.on) return
+  if (!c.landed) {
+    c.vy += G * W.base.U * dt * 0.9
+    c.x += c.vx * dt
+    c.y += c.vy * dt
+    c.rot += c.vr * dt
+    const rest = capRest(W)
+    if (c.vy > 0 && c.y >= rest.y) {
+      if (c.vy > 4 * W.base.U) {
+        c.vy *= -0.32
+        c.vx *= 0.5
+        c.vr *= 0.6
+        c.y = rest.y
+        W.capBounce = true
+      } else Object.assign(c, rest, { vx: 0, vy: 0, landed: true })
+    }
+  } else {
+    c.rot += c.vr * dt
+    c.vr *= Math.exp(-dt * 2.2)
   }
 }
 

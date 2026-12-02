@@ -90,6 +90,8 @@ export function step(g: Glass, on: boolean, deg: number, dt = STEP) {
 }
 
 export type Verdict = 'table' | 'overflow' | 'short' | 'allfoam' | 'foamy' | 'golden' | 'fine' | 'flat'
+/** The same order as cards.ts POUR_VERDICTS (the card's `v` is the index + 1); kept here so the main bundle does not pull in cards.ts. */
+export const POUR_VERDICTS = ['golden', 'flat', 'foamy', 'allfoam', 'overflow', 'short', 'table', 'fine'] as const
 
 export const foamPct = (g: Glass) => Math.round((100 * g.VF) / (fill(g) || 1))
 

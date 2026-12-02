@@ -64,8 +64,8 @@ export function bakeBackdrop(L: Lay, dpr: number, seed: number) {
   // bulbs: six on a sagging string, ten loose ones
   const cols = ['#FFB347', '#FF6B4A', '#FFE08A']
   const bulbs: Bulb[] = []
-  const y0 = 0.07 * h
-  const sag = (t: number) => y0 + Math.sin(t * Math.PI) * 0.07 * h + t * 0.03 * h
+  const y0 = 0.05 * h
+  const sag = (t: number) => y0 + Math.sin(t * Math.PI) * 0.05 * h + t * 0.02 * h
   x.strokeStyle = 'rgba(255,200,150,0.06)'
   x.lineWidth = 2
   x.beginPath()
@@ -78,10 +78,16 @@ export function bakeBackdrop(L: Lay, dpr: number, seed: number) {
   x.stroke()
   for (let i = 0; i < 6; i++) {
     const t = (i + 0.5 + (r() - 0.5) * 0.3) / 6
-    bulbs.push({ x: -0.05 * w + t * 1.1 * w, y: sag(t) + 0.6 * U, r: (1.6 + r() * 1.4) * U, col: cols[i % 3], a: 0.28 + r() * 0.14 })
+    bulbs.push({ x: -0.05 * w + t * 1.1 * w, y: sag(t) + 0.4 * U, r: (1.2 + r() * 1.0) * U, col: cols[i % 3], a: (0.28 + r() * 0.14) * 0.6 })
   }
-  for (let i = 0; i < 10; i++)
-    bulbs.push({ x: r() * w, y: (0.12 + r() * 0.43) * h, r: (1.2 + r() * 2.4) * U, col: cols[Math.floor(r() * 3)], a: 0.16 + r() * 0.2 })
+  // loose lights, higher up and smaller, and none behind the readout above the glass
+  const clear = { x: L.cx, y: yT - 20 * U }
+  for (let i = 0, tries = 0; i < 10 && tries < 200; tries++) {
+    const b = { x: r() * w, y: (0.08 + r() * 0.3) * h, r: (0.9 + r() * 1.7) * U, col: cols[Math.floor(r() * 3)], a: (0.16 + r() * 0.2) * 0.6 }
+    if (Math.abs(b.x - clear.x) < 6.5 * U + b.r && Math.abs(b.y - clear.y) < 4.5 * U + b.r) continue
+    bulbs.push(b)
+    i++
+  }
   bulbs[9].col = '#7FD6C2'
   bulbs[9].a = 0.16
   x.globalCompositeOperation = 'lighter'
@@ -136,10 +142,11 @@ export function bakeBackdrop(L: Lay, dpr: number, seed: number) {
     x.fill()
   }
   // a plate of edamame at the edge of the table
-  const px = 0.06 * w
-  const py = yT + 0.58 * (h - yT)
+  const px = -0.04 * w
+  const py = yT + 0.66 * (h - yT)
   x.save()
   x.translate(px, py)
+  x.scale(0.82, 0.82)
   x.fillStyle = 'rgba(0,0,0,0.35)'
   x.beginPath()
   x.ellipse(0.4 * U, 0.5 * U, 5.4 * U, 1.7 * U, 0, 0, Math.PI * 2)
@@ -186,6 +193,18 @@ export function bakeBackdrop(L: Lay, dpr: number, seed: number) {
     x.ellipse(-0.15 * U, -0.14 * U, 0.4 * U, 0.06 * U, 0, 0, Math.PI * 2)
     x.fill()
     x.restore()
+  }
+  // coarse salt catching the light
+  for (let i = 0; i < 40; i++) {
+    const sx = (r() - 0.45) * 5 * U
+    const sy = (r() - 0.6) * 1.3 * U
+    x.fillStyle = `rgba(255,255,255,${0.5 + r() * 0.5})`
+    x.fillRect(sx, sy, 0.09 * U, 0.09 * U)
+    if (i % 8 === 0) {
+      x.fillStyle = 'rgba(255,255,255,0.5)'
+      x.fillRect(sx - 0.18 * U, sy + 0.03 * U, 0.45 * U, 0.03 * U)
+      x.fillRect(sx + 0.03 * U, sy - 0.18 * U, 0.03 * U, 0.45 * U)
+    }
   }
   x.restore()
   return { img: c, bulbs }
