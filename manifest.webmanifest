@@ -1,0 +1,40 @@
+{
+  "name": "Perfect Pour · integ.life",
+  "short_name": "Perfect Pour",
+  "description": "A green bottle, an empty tumbler and a folding table at a night market. Hold to pour and slide sideways to tilt the glass: pour upright and you get a glass of foam, keep it tilted and the beer slides down the wall with no head at all. Tilt first and stand it up halfway for seven parts beer to three parts foam. One deadpan line judges every glass. The label says 0.0%. A tiny stress-relief toy, no sign-up.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#14110E",
+  "theme_color": "#14110E",
+  "categories": [
+    "games",
+    "entertainment",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
