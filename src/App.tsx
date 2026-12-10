@@ -95,7 +95,7 @@ export default function App() {
         </div>
       )}
       {ui && pill && (
-        <div className="fixed right-3 bottom-[4.5rem] z-10 select-none" onPointerDown={(e) => e.stopPropagation()}>
+        <div className="fixed right-[76px] bottom-[4.5rem] z-10 select-none" onPointerDown={(e) => e.stopPropagation()}>
           <button type="button" onClick={() => (pill === 'drink' ? api.current?.drink() : api.current?.cheers())} className={`${pillClass('pour')} px-5 text-[15px]`}>
             {t(pill === 'drink' ? 'pour_drink' : 'pour_cheers')}
           </button>
